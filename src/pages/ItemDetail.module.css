@@ -1,0 +1,225 @@
+.main {
+  min-height: calc(100vh - 64px);
+}
+
+/* ─── Layout ─────────────────────────────────── */
+.container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+/* ─── Back button ────────────────────────────── */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: none;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+  margin-bottom: 1.75rem;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.back:hover {
+  color: var(--text);
+  border-color: var(--text-muted);
+}
+
+/* ─── Card ───────────────────────────────────── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 2.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* 1 ── Name */
+.name {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+/* 2 ── Image */
+.imageWrap {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow:
+    0 0 0 1px var(--accent),
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 0 40px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* 3 ── Category row */
+.categoryRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.specCount {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ─── Divider ────────────────────────────────── */
+.divider {
+  height: 1px;
+  background: var(--card-border);
+  border-radius: 99px;
+}
+
+/* 4 ── Specifications */
+.specs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.specsTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.specsLine {
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--accent);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+.noSpecs {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.specsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.specCard {
+  background: var(--bg-elevated);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.specCard:hover {
+  border-color: var(--accent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent),
+    0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.specLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.specValue {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+/* ─── Responsive ────────────────────────────── */
+@media (max-width: 640px) {
+  .container {
+    padding: 1.25rem 1rem 3rem;
+  }
+
+  .card {
+    padding: 1.5rem 1.25rem;
+    gap: 1.25rem;
+  }
+
+  .specsGrid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 0.75rem;
+  }
+}
+
+/* ─── Not found ──────────────────────────────── */
+.notFound {
+  min-height: calc(100vh - 64px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.notFoundCode {
+  font-size: 5rem;
+  font-weight: 800;
+  color: var(--text-dim);
+  line-height: 1;
+}
+
+.notFoundMsg {
+  font-size: 1.1rem;
+}
+
+.backBtn {
+  margin-top: 0.5rem;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--phones);
+  color: var(--phones);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: transparent;
+  transition: background var(--transition);
+}
+
+.backBtn:hover {
+  background: color-mix(in srgb, var(--phones) 15%, transparent);
+}
+
+
